@@ -1,0 +1,238 @@
+/* Estilos base y variables para estética de clínica premium */
+:host {
+  --primary-color: #0b2545;      /* Azul profundo institucional */
+  --secondary-color: #13315c;    /* Azul medio */
+  --accent-color: #1a659e;       /* Azul brillante para acciones */
+  --accent-hover: #134e7c;
+  --text-main: #1e293b;
+  --text-light: #64748b;
+  --bg-gradient-1: #e2e8f0;
+  
+  display: block;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Contenedor principal con gradiente mesh (malla) elegante */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-gradient-1);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(26, 101, 158, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(19, 49, 92, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(26, 101, 158, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(19, 49, 92, 0.1) 0px, transparent 50%);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de partículas animadas suaves en el fondo */
+.login-page::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 10%, transparent 20%) 0 0 / 100px 100px;
+  opacity: 0.1;
+  animation: bg-drift 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bg-drift {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tarjeta principal con Glassmorphism */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(11, 37, 69, 0.15),
+              0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  position: relative;
+  z-index: 10;
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fade-in-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cinta decorativa superior */
+.card-header-accent {
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 16px 16px 0 0;
+}
+
+/* Cabecera del formulario */
+.card-body {
+  padding: 2.5rem 2.5rem 3rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(11, 37, 69, 0.3);
+}
+
+.brand-text h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: -0.02em;
+}
+.brand-text p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin: 0 0 2rem 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Grupos de formulario y micro-animaciones */
+.form-group {
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+}
+
+.form-control:focus {
+  background-color: #ffffff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(26, 101, 158, 0.15);
+}
+
+/* Botón interactivo premium */
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.25);
+}
+
+.btn-submit:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 37, 69, 0.35);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Efecto shine en el botón */
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-20deg);
+  transition: none;
+}
+
+.btn-submit:hover::after {
+  animation: shine 0.75s ease-out;
+}
+
+@keyframes shine {
+  100% { left: 200%; }
+}
+
+.forgot-password {
+  display: block;
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-password:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.footer-text {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 2rem;
+  line-height: 1.6;
+}
